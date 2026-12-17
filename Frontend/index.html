@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insight Tutorial | Where Insight Meets Excellence</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              purple: '#1E0E3E',
+              purpleDeep: '#14082C',
+              purpleMid: '#2E1463',
+              purpleSoft: '#F3EEFF',
+              gold: '#F5B800',
+              goldLight: '#FFF6D6',
+              surface: '#F9F8FC',
+            },
+            paystack: {
+              blue: '#0BA4DB',
+              dark: '#011B33',
+              green: '#3BB75E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #FFFFFF;
+      color: #1E0E3E;
+      overflow-x: hidden;
+    }
+
+    /* Subtle centered crest watermark */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.045;
+    }
+
+    .page-view {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Watermarked soft-copy reader pattern */
+    .reader-watermark-grid {
+      background-image: repeating-linear-gradient(
+        -28deg,
+        rgba(30, 14, 62, 0.04) 0px,
+        rgba(30, 14, 62, 0.04) 2px,
+        transparent 2px,
+        transparent 24px
+      );
+    }
+
+    /* Exact Book Poster & 3D Mockup Styling */
+    .poster-navy-bg {
+      background: radial-gradient(circle at 60% 45%, #0b2265 0%, #030b38 72%, #020624 100%);
+    }
+    .book-3d-wrap {
+      perspective: 1100px;
+    }
+    .book-3d-object {
+      transform: rotateY(-13deg) rotateX(2deg);
+      transform-style: preserve-3d;
+      box-shadow: -14px 18px 30px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .font-poster {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.02em;
+    }
+    .font-crest {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="bg-white text-brand-purple font-sans antialiased selection:bg-brand-purple selection:text-brand-gold relative min-h-screen flex flex-col">
+
+  <!-- Subtle Centered Crest Watermark -->
+  <div class="watermark-layer" aria-hidden="true">
+    <div id="watermark-crest" class="w-80 h-80 sm:w-[440px] sm:h-[440px] flex items-center justify-center"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ==================== DYNAMIC HEADER ==================== -->
+  <header id="app-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-purple-900/10 shadow-sm">
+    <!-- Rendered dynamically based on route & auth state -->
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="relative z-10 flex-grow">
+
+    <!-- 1. LOGGED-OUT HOME VIEW -->
+    <section id="view-home" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14">
+      <!-- Div 1: About Us Statement -->
+      <div class="rounded-3xl bg-gradient-to-br from-brand-purple via-brand-purpleMid to-brand-purpleDeep text-white p-7 sm:p-12 shadow-xl border border-brand-gold/25 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/40 text-brand-gold text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>About Insight Tutorial</span>
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight tracking-tight">
+              Where Insight Meets <span class="text-brand-gold">Excellence</span>
+            </h1>
+            <p class="text-purple-100 text-sm sm:text-lg leading-relaxed max-w-3xl">
+              Insight Tutorial is a dedicated academic mentorship and examination preparation hub supporting university students—especially across the University of Calabar (UNICAL) and partner institutions—with clear concept breakdowns, structured timetables, solved past question compilations, and both physical and online learning tracks.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="navigateTo('signup')" class="px-6 py-3 rounded-xl bg-brand-gold hover:bg-amber-400 text-brand-purple font-display font-extrabold text-sm shadow-lg transition-all">
+                Create Student Account
+              </button>
+              <button onclick="navigateTo('signin')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-sm transition-all">
+                Sign In
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4">
+            <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-6 space-y-4">
+              <div class="flex items-center gap-3">
+                <div id="hero-logo-badge" class="w-16 h-16 rounded-2xl bg-white p-1 shadow-md shrink-0 flex items-center justify-center"></div>
+                <div>
+                  <div class="font-display font-bold text-base text-white">Insight Tutorial</div>
+                  <div class="text-xs text-brand-gold font-medium">100L & 200L Academic Tracks</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/15 text-center">
+                <div class="p-2.5 rounded-xl bg-brand-purpleDeep/70">
+                  <div class="font-display font-extrabold text-xl text-brand-gold">100L & 200L</div>
+                  <div class="text-[11px] text-purple-200">Core Bundles</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-brand-purpleDeep/70">
+                  <div class="font-display font-extrabold text-xl text-emerald-300">Paystack</div>
+                  <div class="text-[11px] text-purple-200">Instant Unlock</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Div 2: Daily Quote -->
+      <div class="rounded-2xl bg-brand-surface border-2 border-brand-purple/15 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-purple text-brand-gold text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+              <span>Daily Quote</span>
+            </span>
+            <blockquote id="public-daily-quote" class="font-display font-bold text-lg sm:text-2xl text-brand-purple leading-snug">
+              “Consistent daily study beats last-minute cramming every single semester—clarity compounds into confidence.”
+            </blockquote>
+            <p class="text-xs sm:text-sm font-semibold text-brand-purpleMid">— Insight Tutorial Academic Desk</p>
+          </div>
+          <button onclick="cycleDailyQuote()" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-brand-purple text-white hover:bg-brand-purpleMid text-xs font-bold flex items-center gap-2 shrink-0 transition-colors">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-brand-gold"></i>
+            <span>Next Quote</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Div 3: Testimonies & Ratings from Students -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-purpleMid">Student Reviews</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purple mt-1">
+              Testimonies & Ratings from Our Students
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-goldLight border border-brand-gold/40 text-brand-purple text-xs sm:text-sm font-bold">
+            <span class="text-amber-500">★★★★★</span>
+            <span>4.9 / 5.0 Average Rating</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-white border border-purple-900/15 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-500 text-sm font-bold">★★★★★ (5.0)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-purpleSoft text-brand-purple text-[11px] font-bold">100L • UNICAL</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                “The 100L CBT Master Compilation and MTH 101 / PHY 101 tutorials helped me understand exam traps early. My CGPA started strong in first semester.”
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100">
+              <div class="font-display font-bold text-sm text-brand-purple">Eteng Miracle</div>
+              <div class="text-xs text-slate-500">Physical Sciences • 100 Level</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-purple-900/15 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-500 text-sm font-bold">★★★★★ (5.0)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-purpleSoft text-brand-purple text-[11px] font-bold">200L • Online</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                “Anatomy, Physiology, and Biochemistry in 200L can feel heavy, but Insight Tutorial breaks down high-yield points clearly and keeps the online classes structured.”
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100">
+              <div class="font-display font-bold text-sm text-brand-purple">Ngozi Okonkwo</div>
+              <div class="text-xs text-slate-500">Basic Medical Sciences • 200 Level</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-purple-900/15 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-500 text-sm font-bold">★★★★☆ (4.8)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-purpleSoft text-brand-purple text-[11px] font-bold">100L • On-Site</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                “Having a clear weekly timetable, solved past questions, and responsive tutors made a huge difference before our GST 111, BIO 101, and CHM 101 assessments.”
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100">
+              <div class="font-display font-bold text-sm text-brand-purple">Damilola Adeyemi</div>
+              <div class="text-xs text-slate-500">Biological Sciences • 100 Level</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Div 4: Our Mission Section -->
+      <div id="mission-block-public" class="rounded-3xl bg-brand-surface border border-purple-900/15 p-7 sm:p-10 space-y-6">
+        <div class="max-w-3xl">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-purpleMid">Our Mission</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purple mt-1">
+            Building Clarity, Discipline & Academic Distinction
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mt-2 leading-relaxed">
+            Our mission is to provide accessible, high-clarity tutorials and verified past-question compilations that equip students to master foundational and departmental courses with confidence.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-white p-5 border border-purple-900/10 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-brand-purple text-brand-gold flex items-center justify-center mb-3">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-purple mb-1">Concept-First Teaching</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              We explain core principles clearly so students can tackle both CBT and theory questions accurately.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white p-5 border border-purple-900/10 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-brand-purple text-brand-gold flex items-center justify-center mb-3">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-purple mb-1">Curated Compilations</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Comprehensive 100L CBT Master and 200L College Master booklets packed with past questions and solutions.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white p-5 border border-purple-900/10 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-brand-purple text-brand-gold flex items-center justify-center mb-3">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-purple mb-1">Flexible Hybrid Access</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Seamless online and on-site learning pathways tailored to each student's university and level.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Div 5: Official Social Media Poster Banner -->
+      <div id="home-social-poster-slot" class="max-w-3xl mx-auto"></div>
+    </section>
+
+    <!-- 2. CREATE AN ACCOUNT VIEW -->
+    <section id="view-signup" class="page-view hidden max-w-xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="rounded-3xl bg-white border border-purple-900/15 shadow-xl p-6 sm:p-9">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-purple text-brand-gold text-xs font-bold uppercase tracking-wider mb-2">
+            Step 1 of 2 • Account Registration
+          </span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purple">Create an Account</h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Enter your basic details and verify your email via OTP to proceed to profile completion.
+          </p>
+        </div>
+
+        <form id="signup-form" onsubmit="handleCreateAccount(event)" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="su-first-name" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+                First Name <span class="text-rose-600">*</span>
+              </label>
+              <input type="text" id="su-first-name" required placeholder="e.g. Chinedu"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm text-brand-purple focus:outline-none focus:border-brand-purpleMid" />
+            </div>
+
+            <div>
+              <label for="su-last-name" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+                Last Name <span class="text-rose-600">*</span>
+              </label>
+              <input type="text" id="su-last-name" required placeholder="e.g. Okafor"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm text-brand-purple focus:outline-none focus:border-brand-purpleMid" />
+            </div>
+          </div>
+
+          <!-- Email + OTP Verification -->
+          <div class="p-4 rounded-2xl bg-brand-surface border border-purple-900/15 space-y-3">
+            <div>
+              <label for="su-email" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+                Email Address <span class="text-rose-600">*</span>
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="email" id="su-email" oninput="resetEmailOtp()" required placeholder="name@example.com"
+                  class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-purple-900/20 text-sm text-brand-purple focus:outline-none focus:border-brand-purpleMid" />
+                <button type="button" id="su-send-otp-btn" onclick="sendEmailOtp()"
+                  class="px-4 py-2.5 rounded-xl bg-brand-purple hover:bg-brand-purpleMid text-brand-gold font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-colors">
+                  Send OTP
+                </button>
+              </div>
+            </div>
+
+            <div id="su-otp-box" class="hidden pt-2 border-t border-purple-900/10 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-600 font-medium">Enter 6-digit OTP sent to email:</span>
+                <span class="px-2 py-0.5 rounded bg-brand-goldLight text-brand-purple font-mono font-bold text-[11px]">Demo OTP: 123456</span>
+              </div>
+              <div class="flex gap-2">
+                <input type="text" id="su-otp-input" maxlength="6" placeholder="123456"
+                  class="w-36 px-3 py-2 rounded-xl bg-white border border-brand-purple/30 font-mono tracking-[0.25em] text-center text-sm font-bold text-brand-purple focus:outline-none" />
+                <button type="button" onclick="verifyEmailOtp()"
+                  class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                  Verify OTP
+                </button>
+              </div>
+            </div>
+
+            <div id="su-otp-verified" class="hidden items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl">
+              <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600"></i>
+              <span>Email OTP Verified</span>
+            </div>
+          </div>
+
+          <!-- Status (Student / Tutor) -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+              Status <span class="text-rose-600">*</span>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="suStatus" value="Student" checked class="peer sr-only" />
+                <div class="p-3 rounded-xl bg-brand-surface border border-purple-900/20 peer-checked:bg-brand-purple peer-checked:text-white peer-checked:border-brand-purple text-center font-bold text-xs sm:text-sm transition-all">
+                  Student
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="suStatus" value="Tutor" class="peer sr-only" />
+                <div class="p-3 rounded-xl bg-brand-surface border border-purple-900/20 peer-checked:bg-brand-purple peer-checked:text-white peer-checked:border-brand-purple text-center font-bold text-xs sm:text-sm transition-all">
+                  Tutor
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Password with Live Rules -->
+          <div>
+            <label for="su-password" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+              Password <span class="text-rose-600">*</span>
+            </label>
+            <div class="relative">
+              <input type="password" id="su-password" oninput="validateSignupPassword()" required placeholder="Create password"
+                class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-brand-surface border border-purple-900/20 text-sm text-brand-purple focus:outline-none focus:border-brand-purpleMid" />
+              <button type="button" onclick="toggleInputType('su-password')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-brand-purple">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-3 text-[11px]">
+              <span id="pw-rule-len" class="text-slate-500">• Min 6 characters</span>
+              <span id="pw-rule-let" class="text-slate-500">• Includes letters</span>
+              <span id="pw-rule-num" class="text-slate-500">• Includes number or special char</span>
+            </div>
+          </div>
+
+          <!-- Terms & Conditions Checkbox -->
+          <div class="pt-1">
+            <label class="flex items-start gap-2.5 cursor-pointer text-xs text-slate-700">
+              <input type="checkbox" id="su-terms" required class="mt-0.5 w-4 h-4 rounded accent-brand-purple" />
+              <span>
+                I agree with the
+                <button type="button" onclick="navigateTo('terms')" class="font-bold text-brand-purple underline">Terms and Conditions</button>
+                of service and
+                <button type="button" onclick="navigateTo('privacy')" class="font-bold text-brand-purple underline">Privacy Policy</button>.
+              </span>
+            </label>
+          </div>
+
+          <!-- Error Alert -->
+          <div id="su-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
+          <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-brand-purple hover:bg-brand-purpleMid text-brand-gold font-display font-extrabold text-sm shadow-lg transition-all">
+            Create Account
+          </button>
+
+          <p class="text-center text-xs text-slate-600 pt-2">
+            Have an account already?
+            <button type="button" onclick="navigateTo('signin')" class="font-bold text-brand-purple underline ml-1">
+              Sign in
+            </button>
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. COMPLETE YOUR SIGN-IN VIEW -->
+    <section id="view-complete-profile" class="page-view hidden max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="rounded-3xl bg-white border border-purple-900/15 shadow-xl p-6 sm:p-9">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-goldLight border border-brand-gold/40 text-brand-purple text-xs font-bold uppercase tracking-wider mb-2">
+            Step 2 of 2 • Academic Profile
+          </span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purple">Complete Your Sign-In</h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Provide your university details, science faculty, department, and attendance mode.
+          </p>
+        </div>
+
+        <form id="complete-profile-form" onsubmit="handleCompleteProfile(event)" class="space-y-5">
+          <!-- University Name -->
+          <div>
+            <label for="cp-university" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+              University Name <span class="text-rose-600">*</span>
+            </label>
+            <select id="cp-university" onchange="handleUniversityChange()" required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm font-medium text-brand-purple focus:outline-none focus:border-brand-purpleMid">
+              <option value="University of Calabar">University of Calabar</option>
+              <option value="Others">Others</option>
+            </select>
+
+            <div id="cp-other-uni-wrapper" class="hidden mt-2.5">
+              <label for="cp-other-uni-input" class="block text-xs font-semibold text-slate-700 mb-1">
+                Specify Your University Name <span class="text-rose-600">*</span>
+              </label>
+              <input type="text" id="cp-other-uni-input" placeholder="Enter your university name"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-purple/30 text-sm text-brand-purple focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Level & Gender -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cp-level" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+                Current Level <span class="text-rose-600">*</span>
+              </label>
+              <select id="cp-level" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm font-medium text-brand-purple focus:outline-none">
+                <option value="100 Level">100 Level</option>
+                <option value="200 Level">200 Level</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cp-gender" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+                Gender <span class="text-rose-600">*</span>
+              </label>
+              <select id="cp-gender" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm font-medium text-brand-purple focus:outline-none">
+                <option value="">-- Select Gender --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Date of Birth & Phone Number (+234) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cp-dob" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+                Date of Birth <span class="text-rose-600">*</span>
+              </label>
+              <input type="date" id="cp-dob" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm text-brand-purple focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="cp-phone" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+                Phone Number <span class="text-rose-600">*</span>
+              </label>
+              <div class="flex rounded-xl overflow-hidden border border-purple-900/20 bg-brand-surface">
+                <span class="px-3 py-2.5 bg-brand-purple text-brand-gold font-mono font-bold text-xs sm:text-sm flex items-center select-none">
+                  +234
+                </span>
+                <input type="tel" id="cp-phone" required placeholder="706 859 9414"
+                  class="w-full px-3 py-2.5 bg-transparent text-sm text-brand-purple focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Science Faculty & Dependent Department -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cp-faculty" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+                Faculty (Science Faculties) <span class="text-rose-600">*</span>
+              </label>
+              <select id="cp-faculty" onchange="populateDepartments()" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm font-medium text-brand-purple focus:outline-none">
+                <option value="">-- Select Science Faculty --</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cp-department" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+                Department <span class="text-rose-600">*</span>
+              </label>
+              <select id="cp-department" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm font-medium text-brand-purple focus:outline-none">
+                <option value="">-- Select Faculty First --</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Mode of Attendance (On-site restricted to University of Calabar) -->
+          <div>
+            <label for="cp-attendance" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+              Mode of Attendance <span class="text-rose-600">*</span>
+            </label>
+            <select id="cp-attendance" required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm font-medium text-brand-purple focus:outline-none">
+              <option value="Online">Online</option>
+              <option id="cp-onsite-option" value="On-site">On-site</option>
+            </select>
+            <p id="cp-attendance-note" class="text-[11px] text-slate-600 mt-1">
+              On-site mode is available for University of Calabar students. Non-UNICAL students automatically use Online mode.
+            </p>
+          </div>
+
+          <!-- Optional Profile Picture -->
+          <div>
+            <label for="cp-avatar" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+              Profile Picture <span class="text-slate-400 font-normal normal-case">(Optional)</span>
+            </label>
+            <div class="flex items-center gap-4">
+              <div id="cp-avatar-preview" class="w-14 h-14 rounded-2xl bg-brand-purpleSoft border border-purple-900/15 flex items-center justify-center text-brand-purple overflow-hidden shrink-0">
+                <i data-lucide="user" class="w-6 h-6"></i>
+              </div>
+              <input type="file" id="cp-avatar" accept="image/*" onchange="handleAvatarUpload(event)"
+                class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-purpleSoft file:text-brand-purple hover:file:bg-purple-100 cursor-pointer" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-purple hover:bg-brand-purpleMid text-brand-gold font-display font-extrabold text-sm shadow-lg transition-all">
+            Complete your sign-in
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. SIGN IN VIEW -->
+    <section id="view-signin" class="page-view hidden max-w-md mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="rounded-3xl bg-white border border-purple-900/15 shadow-xl p-7 sm:p-9">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-purple text-brand-gold text-xs font-bold uppercase tracking-wider mb-2">
+            Portal Access
+          </span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purple">Sign In</h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Sign in with your email or phone number to access your dashboard.</p>
+        </div>
+
+        <form onsubmit="handleSignIn(event)" class="space-y-4">
+          <div>
+            <label for="si-identifier" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+              Email or Phone Number
+            </label>
+            <input type="text" id="si-identifier" required placeholder="student@example.com or 07068599414"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm text-brand-purple focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="si-password" class="block text-xs font-bold uppercase tracking-wider text-brand-purple mb-1.5">
+              Password
+            </label>
+            <input type="password" id="si-password" required placeholder="Enter password"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm text-brand-purple focus:outline-none" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-brand-purple hover:bg-brand-purpleMid text-brand-gold font-display font-extrabold text-sm shadow-lg transition-all">
+            Sign In
+          </button>
+
+          <div class="text-center pt-1">
+            <button type="button" onclick="openForgotModal()" class="text-xs font-bold text-brand-purpleMid hover:underline">
+              Forgot Password?
+            </button>
+          </div>
+        </form>
+
+        <p class="text-center text-xs text-slate-600 mt-6 pt-4 border-t border-slate-100">
+          New to Insight Tutorial?
+          <button type="button" onclick="navigateTo('signup')" class="font-bold text-brand-purple underline ml-1">
+            Create an account
+          </button>
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. LOGGED-IN DASHBOARD VIEW -->
+    <section id="view-dashboard" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+      <!-- First Div: Hello Username, Time-of-day Greeting, and Info Boxes (Level, Semester, Reg No, Status) -->
+      <div class="rounded-3xl bg-gradient-to-r from-brand-purple via-brand-purpleMid to-brand-purple text-white p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 id="dash-hello-user" class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+              Hello Scholar
+            </h1>
+            <p id="dash-time-greeting" class="text-brand-gold font-semibold text-sm sm:text-base mt-1">
+              Good day! Ready to make steady academic progress?
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="dash-user-avatar" class="w-12 h-12 rounded-2xl bg-white/15 border border-brand-gold/40 flex items-center justify-center font-display font-extrabold text-brand-gold overflow-hidden">
+              IT
+            </div>
+            <div class="text-xs">
+              <div id="dash-user-uni" class="font-bold text-white">University of Calabar</div>
+              <div id="dash-user-dept" class="text-purple-200">Computer Science</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Small Boxes Under Greeting: Level, Semester, Reg No, Enrollment Status -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-purple-200 font-semibold">Level</div>
+            <div id="dash-box-level" class="font-display font-extrabold text-base sm:text-lg text-brand-gold mt-0.5">100 Level</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-purple-200 font-semibold">Semester</div>
+            <div id="dash-box-semester" class="font-display font-extrabold text-base sm:text-lg text-white mt-0.5">First Semester</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-purple-200 font-semibold">Reg No</div>
+            <div id="dash-box-regno" class="font-mono font-extrabold text-sm sm:text-base text-emerald-300 mt-0.5">INS/26/100/4821</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-purple-200 font-semibold">Enrollment Status</div>
+            <div id="dash-box-status" class="font-display font-bold text-sm sm:text-base text-amber-200 mt-0.5">Pending Bundle</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dismissible Announcements Strip -->
+      <div id="dash-announcement-strip" class="rounded-2xl bg-brand-goldLight border border-brand-gold/50 px-5 py-3.5 flex items-center justify-between gap-4 text-xs sm:text-sm text-brand-purple">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="megaphone" class="w-4 h-4 text-brand-purple shrink-0"></i>
+          <span><strong>Announcement:</strong> First Semester tutorial sessions & CBT Master Compilations are now live. Check your level timetable below.</span>
+        </div>
+        <button onclick="document.getElementById('dash-announcement-strip').classList.add('hidden')" class="text-brand-purple/70 hover:text-brand-purple font-bold">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Quote of the Day -->
+      <div class="rounded-2xl bg-brand-surface border border-purple-900/15 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-brand-purpleMid">Quote of the Day</span>
+            <p id="dash-quote-text" class="font-display font-bold text-base sm:text-xl text-brand-purple mt-1">
+              “Small daily wins in problem-solving build unshakable exam readiness.”
+            </p>
+          </div>
+          <button onclick="cycleDailyQuote()" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-brand-purple text-white text-xs font-bold hover:bg-brand-purpleMid transition-colors">
+            New Quote
+          </button>
+        </div>
+      </div>
+
+      <!-- My Available Courses -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-brand-purple">My Available Courses</h2>
+          <button onclick="navigateTo('courses')" class="text-xs sm:text-sm font-bold text-brand-purpleMid hover:underline flex items-center gap-1">
+            <span>View Bundle & Pay</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="dash-available-courses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically for student's level -->
+        </div>
+      </div>
+
+      <!-- Level Timetable -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="dash-timetable-title" class="font-display font-extrabold text-xl sm:text-2xl text-brand-purple">
+            Weekly Timetable
+          </h2>
+          <span id="dash-mode-badge" class="px-3 py-1 rounded-full bg-brand-purpleSoft text-brand-purple text-xs font-bold">
+            Mode: Online
+          </span>
+        </div>
+
+        <div class="rounded-2xl border border-purple-900/15 overflow-x-auto bg-white shadow-sm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-brand-purple text-white">
+                <th class="py-3.5 px-4 font-display font-bold">Day</th>
+                <th class="py-3.5 px-4 font-display font-bold">Time</th>
+                <th class="py-3.5 px-4 font-display font-bold">Course</th>
+                <th class="py-3.5 px-4 font-display font-bold">Focus / Venue</th>
+              </tr>
+            </thead>
+            <tbody id="dash-timetable-body" class="divide-y divide-slate-100">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Take a Quiz Section -->
+      <div class="rounded-2xl bg-brand-purple text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-purple text-[11px] font-extrabold uppercase">CBT Practice</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-2">Take a Quiz</h3>
+          <p class="text-xs sm:text-sm text-purple-200 mt-1">Timed CBT drills and departmental mock tests are coming soon.</p>
+        </div>
+        <button onclick="navigateTo('quiz')" class="px-5 py-3 rounded-xl bg-brand-gold text-brand-purple font-display font-extrabold text-xs sm:text-sm hover:bg-amber-400 transition-colors shrink-0">
+          Open Quiz Hub
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. COURSES AVAILABLE VIEW (BUNDLE PRICING BY LEVEL) -->
+    <section id="view-courses" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-purpleMid">Semester Tutorial Bundles</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-purple mt-1">Courses Available</h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Courses are offered as complete level bundles (not sold individually) and appear according to your current level.
+        </p>
+      </div>
+
+      <div id="courses-bundle-container">
+        <!-- Populated dynamically based on student level (100 Level or 200 Level) -->
+      </div>
+    </section>
+
+    <!-- 7. INSIGHT COMPILATION VIEW (100L CBT MASTER & 200L COLLEGE MASTER) -->
+    <section id="view-compilations" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-purpleMid">Past Questions & Solutions</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-purple mt-1">Insight Compilation</h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+          Hard copies are physical booklets; soft copies are accessible strictly online with watermarked protection. Click any payment option to launch Paystack.
+        </p>
+      </div>
+
+      <div id="compilations-cards-grid" class="space-y-8">
+        <!-- Populated dynamically with book poster on left & pricing on right -->
+      </div>
+    </section>
+
+    <!-- 8. TAKE A QUIZ VIEW (COMING SOON) -->
+    <section id="view-quiz" class="page-view hidden max-w-3xl mx-auto px-4 sm:px-6 py-14">
+      <div class="rounded-3xl bg-brand-surface border border-purple-900/15 p-8 sm:p-12 text-center space-y-4 shadow-sm">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-purple text-brand-gold flex items-center justify-center shadow-md">
+          <i data-lucide="timer" class="w-7 h-7"></i>
+        </div>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-goldLight border border-brand-gold/40 text-brand-purple text-xs font-extrabold uppercase tracking-wider">
+          Coming Soon
+        </span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-purple">Take a Quiz</h1>
+        <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+          Our interactive CBT examination simulator with instant scoring, topic breakdowns, and past-question drills for 100 Level and 200 Level students is coming soon.
+        </p>
+        <div class="pt-2">
+          <button onclick="navigateTo('dashboard')" class="px-6 py-3 rounded-xl bg-brand-purple hover:bg-brand-purpleMid text-brand-gold font-display font-bold text-sm transition-colors">
+            Back to Dashboard
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT US VIEW -->
+    <section id="view-contact" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-purpleMid">Get in Touch</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-purple mt-1">Contact Us</h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Reach out for enquiries or follow Insight Tutorial across our official social media handles.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6">
+          <div id="contact-social-poster-slot"></div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="rounded-2xl bg-brand-purple text-white p-6 sm:p-8 space-y-4 shadow-lg">
+            <h2 class="font-display font-extrabold text-xl text-brand-gold">Direct Enquiries</h2>
+            <p class="text-sm text-purple-100">
+              Have questions about 100L or 200L bundles, compilation orders, or tutor registration? Message us directly:
+            </p>
+            <div class="space-y-2.5 text-sm pt-2">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="phone" class="w-4 h-4 text-brand-gold"></i>
+                <span class="font-mono font-bold">0706 859 9414</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="mail" class="w-4 h-4 text-brand-gold"></i>
+                <span class="font-medium">insighttutorials360.ng@gmail.com</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="https://wa.me/2347068599414" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-colors">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Chat on WhatsApp</span>
+              </a>
+              <a href="https://whatsapp.com/channel/0029VbCTn6Z2v1IyA5jRKB1l" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-brand-gold font-bold text-xs sm:text-sm transition-colors">
+                <i data-lucide="radio" class="w-4 h-4"></i>
+                <span>Join WhatsApp Channel</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-brand-surface border border-purple-900/15 p-6 sm:p-8 space-y-3">
+            <h2 class="font-display font-extrabold text-xl text-brand-purple">All Direct Handle Links</h2>
+            <div id="contact-social-list" class="space-y-2.5 text-xs sm:text-sm">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. LEGAL VIEWS: TERMS & CONDITIONS, PRIVACY POLICY, COOKIE POLICY -->
+    <section id="view-terms" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="rounded-3xl bg-white border border-purple-900/15 p-6 sm:p-10 shadow-sm space-y-5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-purpleMid">Legal</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-purple">Terms and Conditions</h1>
+        <p class="text-xs text-slate-500">Effective Date: November 2026 • Insight Tutorial</p>
+        <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+          <p><strong>1. Acceptance of Terms:</strong> By creating an account or purchasing study materials and tutorial bundles on Insight Tutorial, you agree to comply with these Terms and Conditions.</p>
+          <p><strong>2. Academic & Compilation Usage:</strong> Soft-copy compilations are licensed strictly for individual online study by the purchasing account holder and may not be redistributed, copied, or resold. Hard-copy compilations are supplied as physical editions.</p>
+          <p><strong>3. Attendance & Level Bundles:</strong> Tutorial fees are billed per level bundle (100 Level or 200 Level). On-site attendance applies to University of Calabar physical sessions where eligible; non-UNICAL students enroll in the Online track.</p>
+          <p><strong>4. Payments:</strong> All transactions are processed via Paystack. Once access or physical dispatch is initiated, fees are non-refundable except in cases of verified duplicate charges.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-privacy" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="rounded-3xl bg-white border border-purple-900/15 p-6 sm:p-10 shadow-sm space-y-5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-purpleMid">Legal</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-purple">Privacy Policy</h1>
+        <p class="text-xs text-slate-500">Effective Date: November 2026 • Insight Tutorial</p>
+        <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+          <p><strong>1. Information Collected:</strong> We collect registration details (name, email, status), profile attributes (university, level, gender, date of birth, science faculty, department, +234 phone number, mode of attendance, and optional profile picture), and payment references.</p>
+          <p><strong>2. Purpose of Processing:</strong> Your information is used to verify accounts via OTP, assign your registration number, deliver level-appropriate timetables and course bundles, and fulfill compilation orders.</p>
+          <p><strong>3. Data Protection:</strong> We do not sell personal student data to third-party data brokers. Payment card credentials are handled directly by Paystack under PCI-DSS standards.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-cookies" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="rounded-3xl bg-white border border-purple-900/15 p-6 sm:p-10 shadow-sm space-y-5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-purpleMid">Legal</span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-purple">Cookie Policy</h1>
+        <p class="text-xs text-slate-500">Effective Date: November 2026 • Insight Tutorial</p>
+        <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+          <p><strong>1. What Are Cookies & Local Storage:</strong> Insight Tutorial uses essential browser storage and session tokens to keep you signed in, remember your selected level and timetable, and protect against duplicate requests.</p>
+          <p><strong>2. Essential vs. Preference Storage:</strong> Essential storage is required for portal navigation and authentication. Functional preferences store display choices such as dismissed announcements.</p>
+          <p><strong>3. Managing Preferences:</strong> You can clear cookies or browser storage at any time through your browser settings, though doing so may sign you out of active sessions.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== DYNAMIC FOOTER ==================== -->
+  <footer id="app-footer" class="relative z-10 border-t border-purple-900/10 bg-brand-surface">
+    <!-- Rendered dynamically based on auth state -->
+  </footer>
+
+  <!-- ==================== PAYSTACK CHECKOUT MODAL ==================== -->
+  <div id="paystack-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-paystack-dark text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="flex flex-col gap-1 w-5">
+            <span class="h-1 w-full bg-paystack-blue rounded-full"></span>
+            <span class="h-1 w-full bg-paystack-blue rounded-full"></span>
+            <span class="h-1 w-3.5 bg-paystack-blue rounded-full"></span>
+            <span class="h-1 w-2 bg-paystack-blue rounded-full"></span>
+          </div>
+          <span class="font-display font-bold tracking-tight text-base">paystack</span>
+        </div>
+        <div class="text-right">
+          <div id="ps-email" class="text-[11px] text-slate-300 truncate max-w-[165px]">scholar@insighttutorial.ng</div>
+          <div id="ps-amount-top" class="font-display font-extrabold text-base text-paystack-green">NGN 0.00</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 border-b border-slate-200 bg-slate-50 text-xs font-semibold">
+        <button onclick="switchPaystackMethod('card')" data-ps-btn="card" class="ps-method-btn py-3 text-paystack-blue border-b-2 border-paystack-blue bg-white">Card</button>
+        <button onclick="switchPaystackMethod('transfer')" data-ps-btn="transfer" class="ps-method-btn py-3 text-slate-500 hover:text-slate-800">Transfer</button>
+        <button onclick="switchPaystackMethod('ussd')" data-ps-btn="ussd" class="ps-method-btn py-3 text-slate-500 hover:text-slate-800">USSD</button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Item / Bundle</div>
+          <div id="ps-item-desc" class="font-bold text-sm text-slate-900 mt-0.5">Insight Tutorial Payment</div>
+        </div>
+
+        <div id="ps-panel-card" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Card Number</label>
+            <input type="text" value="5399 83•• •••• 1924" readonly class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 font-mono text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Expiry</label>
+              <input type="text" value="08 / 29" readonly class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 font-mono text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">CVV</label>
+              <input type="password" value="842" readonly class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 font-mono text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <div id="ps-panel-transfer" class="hidden text-center py-2 space-y-2">
+          <p class="text-xs text-slate-600">Transfer to virtual checkout account:</p>
+          <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="text-xs font-bold text-sky-900">Wema / Paystack Virtual Account</div>
+            <div class="font-mono font-extrabold text-lg text-slate-900 my-0.5">9024817365</div>
+            <div class="text-[11px] text-slate-500">Insight Tutorial</div>
+          </div>
+        </div>
+
+        <div id="ps-panel-ussd" class="hidden text-center py-2 space-y-2">
+          <p class="text-xs text-slate-600">Dial USSD code to authorize:</p>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 font-mono font-bold text-base text-slate-900">
+            *737*000*7068#
+          </div>
+        </div>
+
+        <div class="pt-2 space-y-2">
+          <button id="ps-pay-btn" onclick="confirmPaystackTransaction()" class="w-full py-3.5 px-4 rounded-xl bg-paystack-green hover:bg-emerald-600 text-white font-bold text-sm shadow-md transition-colors">
+            Pay NGN 0.00
+          </button>
+          <button onclick="closePaystackModal()" class="w-full py-2 text-xs font-semibold text-slate-500 hover:text-slate-800">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WATERMARKED ONLINE SOFT-COPY READER MODAL ==================== -->
+  <div id="reader-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-brand-purple rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="bg-brand-purple text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="reader-title" class="font-display font-bold text-base sm:text-lg text-brand-gold">Online Soft Copy Reader</h3>
+          <p class="text-[11px] text-purple-200">Online-only protected viewer • Watermarked with your account details</p>
+        </div>
+        <button onclick="closeReaderModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="reader-body" class="p-6 sm:p-8 overflow-y-auto reader-watermark-grid space-y-4 text-sm leading-relaxed relative">
+        <div id="reader-watermark-stamp" class="text-center py-2 px-3 rounded-lg bg-brand-purpleSoft border border-brand-purple/20 font-mono text-xs font-bold text-brand-purple">
+          LICENSED ONLINE VIEW • REG NO: INS/26/100/4821
+        </div>
+        <div id="reader-content-pages" class="space-y-4 text-slate-800"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FORGOT PASSWORD MODAL ==================== -->
+  <div id="forgot-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-brand-purple rounded-2xl max-w-md w-full p-6 shadow-2xl border border-purple-900/15">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display font-bold text-lg">Reset Password</h3>
+        <button onclick="closeForgotModal()" class="p-1 text-slate-500 hover:text-brand-purple">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4">Enter your registered email or phone number to receive a recovery OTP.</p>
+      <form onsubmit="handleForgotPassword(event)" class="space-y-3">
+        <input type="text" required placeholder="Email or Phone Number"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface border border-purple-900/20 text-sm focus:outline-none" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-purple text-brand-gold font-bold text-xs uppercase tracking-wider">
+          Send Recovery OTP
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // --- EXACT INSIGHT TUTORIAL CREST LOGO (Matching WhatsApp Image 2026-11-30 at 10.35.15 AM.jpeg) ---
+    function getCrestSvgHTML(extraClass = 'w-full h-full') {
+      const uid = 'it_' + Math.random().toString(36).slice(2, 8);
+      return `
+        <svg viewBox="0 0 320 310" class="${extraClass}" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${uid}_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE259" />
+              <stop offset="50%" stop-color="#FFA700" />
+              <stop offset="100%" stop-color="#E58900" />
+            </linearGradient>
+            <linearGradient id="${uid}_ribbon" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F29F05" />
+              <stop offset="25%" stop-color="#FFD43B" />
+              <stop offset="50%" stop-color="#FFE066" />
+              <stop offset="75%" stop-color="#FFD43B" />
+              <stop offset="100%" stop-color="#F29F05" />
+            </linearGradient>
+            <path id="${uid}_ribbonCurve" d="M 52 224 Q 160 194 268 224" />
+          </defs>
+
+          <!-- Three Golden Stars at Top (Center Larger, Two Flanking Smaller) -->
+          <polygon points="160,14 167.5,31 186,33 172,45.5 175.8,63.5 160,54.2 144.2,63.5 148,45.5 134,33 152.5,31" fill="url(#${uid}_gold)" stroke="#D98200" stroke-width="1"/>
+          <polygon points="114,34 119.2,45.5 131.8,47 122.4,55.5 125,67.8 114,61.5 103,67.8 105.6,55.5 96.2,47 108.8,45.5" fill="url(#${uid}_gold)" stroke="#D98200" stroke-width="0.9"/>
+          <polygon points="206,34 211.2,45.5 223.8,47 214.4,55.5 217,67.8 206,61.5 195,67.8 197.6,55.5 188.2,47 200.8,45.5" fill="url(#${uid}_gold)" stroke="#D98200" stroke-width="0.9"/>
+
+          <!-- Left Dark Navy Laurel Wreath -->
+          <g fill="#07193D">
+            <path d="M92,58 C54,96 50,168 104,205" fill="none" stroke="#07193D" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Outer & Inner Laurel Leaves (Left) -->
+            <path d="M92,58 C84,54 78,61 85,68 C90,65 92,61 92,58 Z"/>
+            <path d="M82,70 C70,66 64,75 74,82 C80,78 82,73 82,70 Z"/>
+            <path d="M84,72 C92,67 98,74 91,82 C86,79 84,75 84,72 Z"/>
+            <path d="M72,86 C58,83 54,94 65,100 C71,95 72,89 72,86 Z"/>
+            <path d="M74,88 C83,82 90,89 83,98 C77,95 74,91 74,88 Z"/>
+            <path d="M64,104 C49,103 46,115 58,120 C64,114 64,108 64,104 Z"/>
+            <path d="M67,106 C76,100 84,107 77,116 C70,113 67,109 67,106 Z"/>
+            <path d="M60,124 C45,125 43,137 56,141 C61,134 61,128 60,124 Z"/>
+            <path d="M63,126 C73,120 81,127 74,136 C67,133 63,129 63,126 Z"/>
+            <path d="M61,145 C46,148 46,161 59,163 C63,155 62,149 61,145 Z"/>
+            <path d="M64,147 C74,141 82,148 76,157 C69,154 65,150 64,147 Z"/>
+            <path d="M67,166 C53,171 55,184 68,184 C71,176 69,170 67,166 Z"/>
+            <path d="M70,167 C80,162 88,169 82,178 C75,175 71,171 70,167 Z"/>
+            <path d="M78,185 C66,192 70,204 83,202 C84,194 81,188 78,185 Z"/>
+            <path d="M81,186 C91,181 99,188 94,197 C87,194 82,190 81,186 Z"/>
+            <path d="M93,198 C84,205 90,214 101,210 C100,203 96,200 93,198 Z"/>
+            <path d="M112,202 C106,194 114,185 120,194 C118,199 114,202 112,202 Z"/>
+            <path d="M124,203 C119,195 127,186 132,196 C130,200 126,203 124,203 Z"/>
+          </g>
+
+          <!-- Right Dark Navy Laurel Wreath (Mirrored) -->
+          <g fill="#07193D" transform="translate(320,0) scale(-1,1)">
+            <path d="M92,58 C54,96 50,168 104,205" fill="none" stroke="#07193D" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M92,58 C84,54 78,61 85,68 C90,65 92,61 92,58 Z"/>
+            <path d="M82,70 C70,66 64,75 74,82 C80,78 82,73 82,70 Z"/>
+            <path d="M84,72 C92,67 98,74 91,82 C86,79 84,75 84,72 Z"/>
+            <path d="M72,86 C58,83 54,94 65,100 C71,95 72,89 72,86 Z"/>
+            <path d="M74,88 C83,82 90,89 83,98 C77,95 74,91 74,88 Z"/>
+            <path d="M64,104 C49,103 46,115 58,120 C64,114 64,108 64,104 Z"/>
+            <path d="M67,106 C76,100 84,107 77,116 C70,113 67,109 67,106 Z"/>
+            <path d="M60,124 C45,125 43,137 56,141 C61,134 61,128 60,124 Z"/>
+            <path d="M63,126 C73,120 81,127 74,136 C67,133 63,129 63,126 Z"/>
+            <path d="M61,145 C46,148 46,161 59,163 C63,155 62,149 61,145 Z"/>
+            <path d="M64,147 C74,141 82,148 76,157 C69,154 65,150 64,147 Z"/>
+            <path d="M67,166 C53,171 55,184 68,184 C71,176 69,170 67,166 Z"/>
+            <path d="M70,167 C80,162 88,169 82,178 C75,175 71,171 70,167 Z"/>
+            <path d="M78,185 C66,192 70,204 83,202 C84,194 81,188 78,185 Z"/>
+            <path d="M81,186 C91,181 99,188 94,197 C87,194 82,190 81,186 Z"/>
+            <path d="M93,198 C84,205 90,214 101,210 C100,203 96,200 93,198 Z"/>
+            <path d="M112,202 C106,194 114,185 120,194 C118,199 114,202 112,202 Z"/>
+            <path d="M124,203 C119,195 127,186 132,196 C130,200 126,203 124,203 Z"/>
+          </g>
+
+          <!-- Golden Sunburst Rays Behind Open Book -->
+          <g stroke="#FFB703" stroke-width="3.2" stroke-linecap="round">
+            <line x1="160" y1="73" x2="160" y2="96" />
+            <line x1="147" y1="76" x2="152" y2="97" />
+            <line x1="173" y1="76" x2="168" y2="97" />
+            <line x1="135" y1="82" x2="144" y2="99" />
+            <line x1="185" y1="82" x2="176" y2="99" />
+            <line x1="125" y1="90" x2="138" y2="102" />
+            <line x1="195" y1="90" x2="182" y2="102" />
+            <line x1="118" y1="99" x2="133" y2="106" />
+            <line x1="202" y1="99" x2="187" y2="106" />
+          </g>
+
+          <!-- Open Book with Curved Pages & Teal/Navy Cover -->
+          <path d="M98,125 L160,127 L222,125 L224,129 L169,131 Q160,136 151,131 L96,129 Z" fill="#0A3A5A" />
+          <path d="M101,123 Q131,111 160,123 Q189,111 219,123 L221,126 Q189,116 160,126 Q131,116 99,126 Z" fill="#E6D5C3" stroke="#9C7A5B" stroke-width="0.8"/>
+          <path d="M104,119 Q132,107 160,121 Q188,107 216,119 L219,123 Q189,111 160,123 Q131,111 101,123 Z" fill="#FFFDF9" stroke="#C8B6A6" stroke-width="0.7"/>
+
+          <!-- INSIGHT Text (with Glowing Golden Lightbulb on the 'I') -->
+          <text x="160" y="160" text-anchor="middle" fill="#07193D" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="33" letter-spacing="1.5">INSIGHT</text>
+          <!-- Cover the dot of the second 'I' (x≈151) with a glowing golden lightbulb -->
+          <circle cx="151.5" cy="136.5" r="4.3" fill="#FFB703" stroke="#D97706" stroke-width="0.8"/>
+          <rect x="149.7" y="140.2" width="3.6" height="2.2" rx="0.8" fill="#64748B"/>
+          <g stroke="#FFB703" stroke-width="1.1" stroke-linecap="round">
+            <line x1="151.5" y1="129.8" x2="151.5" y2="131.2"/>
+            <line x1="145.5" y1="133" x2="146.8" y2="133.8"/>
+            <line x1="157.5" y1="133" x2="156.2" y2="133.8"/>
+            <line x1="146.8" y1="130.5" x2="147.8" y2="131.6"/>
+            <line x1="156.2" y1="130.5" x2="155.2" y2="131.6"/>
+          </g>
+
+          <!-- TUTORIAL Text -->
+          <text x="160" y="181" text-anchor="middle" fill="#07193D" font-family="'Playfair Display', Georgia, serif" font-weight="800" font-size="16" letter-spacing="4.2">TUTORIAL</text>
+
+          <!-- Curved Golden Ribbon Banner -->
+          <!-- Ribbon Tails -->
+          <polygon points="34,218 66,208 66,232 38,243 46,230" fill="#E08E00" stroke="#784200" stroke-width="1"/>
+          <polygon points="286,218 254,208 254,232 282,243 274,230" fill="#E08E00" stroke="#784200" stroke-width="1"/>
+          <!-- Ribbon Folds -->
+          <polygon points="58,225 70,218 70,235 58,232" fill="#9A5B00"/>
+          <polygon points="262,225 250,218 250,235 262,232" fill="#9A5B00"/>
+          <!-- Main Curved Ribbon Body -->
+          <path d="M 54 206 Q 160 174 266 206 L 262 232 Q 160 200 58 232 Z" fill="url(#${uid}_ribbon)" stroke="#784200" stroke-width="1.2"/>
+          <!-- Ribbon Motto Text -->
+          <text fill="#07193D" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="12.5" letter-spacing="0.4">
+            <textPath href="#${uid}_ribbonCurve" startOffset="50%" text-anchor="middle">...where insight meets excellence!</textPath>
+          </text>
+        </svg>
+      `;
+    }
+
+    // --- EXACT 100L & 200L COMPILATION POSTER + 3D BOOK MOCKUP RENDERER ---
+    function renderCompilationPosterHTML(type) {
+      if (type === '100l') {
+        return `
+          <div class="poster-navy-bg relative overflow-hidden p-5 sm:p-7 flex flex-col items-center justify-between text-white select-none min-h-[430px]">
+            <!-- Horizontal Cream-Yellow Band -->
+            <div class="absolute inset-x-0 top-[40%] h-24 bg-[#F7F3B5]"></div>
+
+            <!-- Top Headline -->
+            <div class="relative z-10 font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white drop-shadow mb-4">
+              Now Available!
+            </div>
+
+            <!-- 3D Angled Book Mockup: INSIGHT CBT MASTER -->
+            <div class="relative z-10 book-3d-wrap my-1">
+              <div class="book-3d-object flex rounded-r-md overflow-hidden border border-white/15">
+                <!-- Book Spine -->
+                <div class="w-7 sm:w-8 bg-gradient-to-b from-[#07184A] via-[#0B256B] to-[#040E30] border-r border-black/40 flex flex-col justify-between items-center py-2.5 text-[7px]">
+                  <div class="w-4 h-4 rounded bg-white p-0.5">${getCrestSvgHTML('w-full h-full')}</div>
+                  <div class="writing-vertical text-[#F5D76E] font-poster tracking-widest uppercase [writing-mode:vertical-rl] text-[9px]">
+                    INSIGHT CBT MASTER
+                  </div>
+                  <div class="w-full bg-[#F7F3B5] text-[#05103A] font-bold text-[5.5px] py-2 px-0.5 text-center [writing-mode:vertical-rl]">
+                    100L FIRST SEMESTER
+                  </div>
+                </div>
+
+                <!-- Book Front Cover -->
+                <div class="w-56 sm:w-64 bg-gradient-to-br from-[#0B2770] via-[#071A52] to-[#030B2E] p-3.5 text-center flex flex-col justify-between">
+                  <div>
+                    <!-- Top Logo + INSIGHT Title -->
+                    <div class="flex items-center justify-center gap-2">
+                      <div class="w-9 h-9 rounded-md bg-white p-0.5 shadow shrink-0">
+                        ${getCrestSvgHTML('w-full h-full')}
+                      </div>
+                      <div class="text-left leading-none">
+                        <div class="font-poster text-2xl sm:text-[26px] text-[#F5D76E] tracking-wide">INSIGHT</div>
+                        <div class="font-poster text-lg sm:text-xl text-white tracking-wide -mt-0.5">CBT MASTER</div>
+                      </div>
+                    </div>
+
+                    <!-- Cream Compilation Banner -->
+                    <div class="mt-1.5 bg-[#F7F3B5] text-[#06133D] font-extrabold text-[8px] tracking-[0.35em] py-0.5 rounded-2xs">
+                      COMPILATION
+                    </div>
+
+                    <div class="text-[6.5px] text-sky-200 mt-1">Complete Unical 100L GST & Science Examination Manual</div>
+                    <div class="font-extrabold text-[9.5px] text-white tracking-wide mt-0.5">FOR 100L FIRST SEMESTER</div>
+                    <div class="text-[6.5px] font-bold text-[#F5D76E] leading-tight mt-0.5">
+                      GST 111 | BIO 101 | CHM 101 | PHY 101<br/>| PHY 107 | MTH 101 | COS 101
+                    </div>
+                  </div>
+
+                  <!-- Highlight Strip -->
+                  <div class="my-2 bg-[#F7F3B5] text-[#06133D] font-extrabold text-[5.8px] py-1 px-1 tracking-tight">
+                    VERIFIED PAST QUESTIONS | DETAILED EXPLANATIONS | CBT HOTSPOTS | EXAM TRAPS
+                  </div>
+
+                  <!-- Stats -->
+                  <div class="text-[6.5px] font-extrabold text-white leading-tight">
+                    <div>7 COURSES &nbsp; 70 CHAPTERS &nbsp; 513 MOCK EXAMINATION QUESTIONS</div>
+                    <div class="text-[#F5D76E]">2040 QUESTIONS (965 PYQ, 52 TESTS & WORKBOOK, 1023 PRACTICE)</div>
+                  </div>
+
+                  <!-- Contents List -->
+                  <div class="mt-2 pt-1.5 border-t border-white/15 text-center">
+                    <div class="text-[5.5px] tracking-[0.22em] text-sky-200 font-bold mb-1">CONTENTS OF THIS COMPILATION</div>
+                    <ul class="text-[6.5px] text-white/95 space-y-0.5 font-medium leading-tight">
+                      <li>GST 111 - Communication in English</li>
+                      <li>BIO 101 - General Biology I</li>
+                      <li>CHM 101 - General Chemistry I</li>
+                      <li>PHY 101 - General Physics I</li>
+                      <li>PHY 107 - General Laboratory Physics I</li>
+                      <li>MTH 101 - Elementary Mathematics I</li>
+                      <li>COS 101 - Introduction to Computing Sciences</li>
+                    </ul>
+                  </div>
+
+                  <!-- Bottom Cyan Bar & Motto -->
+                  <div class="mt-2">
+                    <div class="bg-[#0EA5E9] text-white font-extrabold text-[6.5px] py-0.5 tracking-wide">
+                      2040 VERIFIED QUESTIONS & DETAILED SOLUTIONS
+                    </div>
+                    <div class="text-[5.5px] italic text-sky-200 mt-1">...where insight meets excellence!</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Contact Line -->
+            <div class="relative z-10 mt-4 font-display font-bold text-xs sm:text-sm tracking-wide text-white">
+              CONTACT: +234 706 859 9414
+            </div>
+          </div>
+        `;
+      }
+
+      // 200 Level Compilation Poster + 3D Book Mockup
+      return `
+        <div class="poster-navy-bg relative overflow-hidden p-5 sm:p-7 flex flex-col items-center justify-between text-white select-none min-h-[430px]">
+          <!-- Horizontal Cream-Yellow Band -->
+          <div class="absolute inset-x-0 top-[40%] h-24 bg-[#F7F3B5]"></div>
+
+          <!-- Top Headline -->
+          <div class="relative z-10 font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white drop-shadow mb-4">
+            Now Available!
+          </div>
+
+          <!-- 3D Angled Book Mockup: INSIGHT COLLEGE MASTER -->
+          <div class="relative z-10 book-3d-wrap my-1">
+            <div class="book-3d-object flex rounded-r-md overflow-hidden border border-white/15">
+              <!-- Book Spine -->
+              <div class="w-7 sm:w-8 bg-gradient-to-b from-[#07184A] via-[#0B256B] to-[#040E30] border-r border-black/40 flex flex-col justify-between items-center py-2.5 text-[7px]">
+                <div class="w-4 h-4 rounded-full bg-white p-0.5">${getCrestSvgHTML('w-full h-full')}</div>
+                <div class="text-[#F5D76E] font-poster tracking-widest uppercase [writing-mode:vertical-rl] text-[8.5px]">
+                  INSIGHT COLLEGE MASTER
+                </div>
+                <div class="w-full bg-[#F7F3B5] text-[#05103A] font-bold text-[5.5px] py-2 px-0.5 text-center [writing-mode:vertical-rl]">
+                  200L FIRST SEMESTER
+                </div>
+              </div>
+
+              <!-- Book Front Cover -->
+              <div class="w-56 sm:w-64 bg-gradient-to-br from-[#0B2770] via-[#071A52] to-[#030B2E] p-3.5 text-center flex flex-col justify-between">
+                <div>
+                  <!-- Top Logo + INSIGHT Title -->
+                  <div class="flex items-center justify-center gap-2">
+                    <div class="w-9 h-9 rounded-md bg-white p-0.5 shadow shrink-0">
+                      ${getCrestSvgHTML('w-full h-full')}
+                    </div>
+                    <div class="text-left leading-none">
+                      <div class="font-poster text-2xl sm:text-[26px] text-[#F5D76E] tracking-wide">INSIGHT</div>
+                      <div class="font-poster text-[17px] sm:text-[19px] text-white tracking-wide -mt-0.5">COLLEGE MASTER</div>
+                    </div>
+                  </div>
+
+                  <!-- Cream Compilation Banner -->
+                  <div class="mt-1.5 bg-[#F7F3B5] text-[#06133D] font-extrabold text-[8px] tracking-[0.35em] py-0.5 rounded-2xs">
+                    COMPILATION
+                  </div>
+
+                  <div class="font-extrabold text-[9.5px] text-white tracking-wide mt-1">FOR 200L FIRST SEMESTER</div>
+                  <div class="text-[5.8px] font-bold text-[#F5D76E] leading-tight mt-0.5">
+                    ANA 201 | PIO 201 / PHS 221 | BCH 201 |<br/>
+                    PHS 231 / PIO 214 | ANA 203 / ANA 231 | MCB 211 /<br/>
+                    MCB 201 | ANA 221 / ANA 202 | PHS 211 / PIO 205
+                  </div>
+                </div>
+
+                <!-- Highlight Strip -->
+                <div class="my-1.5 bg-[#F7F3B5] text-[#06133D] font-extrabold text-[5.3px] py-1 px-1 leading-tight">
+                  NOTE SUMMARIES | VERIFIED PAST EXAM QUESTIONS | PAST CLASS TESTS | PRACTICE QUESTIONS | EXAM HIGH YIELD TRAPS | DETAILED EXPLANATION | MOCK EXAMS (MIXED)
+                </div>
+
+                <!-- Stats -->
+                <div class="text-[6.2px] font-extrabold text-white leading-tight">
+                  <div>4025 QUESTIONS | 1184 PYQ (PAST YEAR QUESTIONS) |</div>
+                  <div class="text-[#F5D76E]">253 CLASS TESTS | 2588 PRACTICE QUESTIONS</div>
+                </div>
+
+                <!-- Contents List -->
+                <div class="mt-1.5 pt-1.5 border-t border-white/15 text-left px-1">
+                  <div class="text-[5.3px] tracking-[0.2em] text-sky-200 font-bold text-center mb-1">CONTENTS OF THIS COMPILATION</div>
+                  <ul class="text-[6px] text-white/95 space-y-0.5 font-medium leading-tight">
+                    <li>• ANA 201 – Gross Anatomy of the Upper and Lower Limb</li>
+                    <li>• PIO 201 / PHS 221 – Blood Physiology</li>
+                    <li>• BCH 201 – General Biochemistry I</li>
+                    <li>• PHS 231 / PIO 214 – Cardiovascular Physiology</li>
+                    <li>• ANA 203 / ANA 231 – General and Systemic Embryology</li>
+                    <li>• MCB 211 / MCB 201 – General Microbiology I</li>
+                    <li>• ANA 221 / ANA 202 – General Histology</li>
+                    <li>• PHS 211 / PIO 203 – Physiology of Excitable Tissues</li>
+                  </ul>
+                </div>
+
+                <!-- Bottom Cyan Bar & Motto -->
+                <div class="mt-2">
+                  <div class="bg-[#0EA5E9] text-white font-extrabold text-[6.3px] py-0.5 tracking-wide">
+                    4025 VERIFIED QUESTIONS & DETAILED SOLUTIONS
+                  </div>
+                  <div class="text-[5.5px] italic text-sky-200 mt-1">...where insight meets excellence!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Contact Line -->
+          <div class="relative z-10 mt-4 font-display font-bold text-xs sm:text-sm tracking-wide text-white">
+            CONTACT: +234 706 859 9414
+          </div>
+        </div>
+      `;
+    }
+
+    // --- EXACT "FOLLOW US ON SOCIAL MEDIA" CARD (Matching image_47795c.jpg) ---
+    function renderSocialPosterCardHTML() {
+      const posterHandles = [
+        {
+          label: 'INSIGHT_TUTORIALSNG',
+          url: 'https://www.youtube.com/@INSIGHT_TUTORIALSNG',
+          badgeBg: 'bg-[#FF0000]',
+          iconSvg: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`
+        },
+        {
+          label: 'Insight Tutorials',
+          url: 'https://www.facebook.com/profile.php?id=61571766383501',
+          badgeBg: 'bg-[#1877F2]',
+          iconSvg: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M15.1 5.3H17V2.1C16.7 2.1 15.6 2 14.3 2c-2.7 0-4.5 1.6-4.5 4.7v2.6H6.7v3.6h3.1V22h3.7v-9.1h3.1l.5-3.6h-3.6V7c0-1 .3-1.7 1.6-1.7z"/></svg>`
+        },
+        {
+          label: 'insighttutorials',
+          url: 'https://www.tiktok.com/@insighttutorials',
+          badgeBg: 'bg-black border border-white/25',
+          iconSvg: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.7h-3.3v13.2a2.9 2.9 0 1 1-2-2.8V9a6.2 6.2 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8c-.3 0-.6 0-.9-.1z"/></svg>`
+        },
+        {
+          label: 'insighttutorials',
+          url: 'https://www.instagram.com/insighttutorials.ng/',
+          badgeBg: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF]',
+          iconSvg: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.7 2.7 21.3.3 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>`
+        }
+      ];
+
+      return `
+        <div class="poster-navy-bg rounded-3xl p-7 sm:p-10 text-white shadow-xl border border-brand-gold/25 relative overflow-hidden">
+          <!-- Top Logo + INSIGHT TUTORIALS -->
+          <div class="flex items-center justify-center gap-3 mb-6">
+            <div class="w-11 h-11 rounded-full bg-white p-1 shadow-md flex items-center justify-center">
+              ${getCrestSvgHTML('w-full h-full')}
+            </div>
+            <div class="h-7 w-px bg-white/50"></div>
+            <div class="text-left leading-tight font-display font-extrabold text-sm tracking-wide text-[#F5D76E]">
+              INSIGHT<br/>TUTORIALS
+            </div>
+          </div>
+
+          <!-- Main Heading -->
+          <div class="text-center">
+            <h2 class="font-poster italic text-4xl sm:text-5xl text-[#F7F3B5] leading-none tracking-wide drop-shadow">
+              FOLLOW US ON<br/>SOCIAL MEDIA
+            </h2>
+            <p class="text-[9px] sm:text-[11px] font-bold tracking-[0.26em] uppercase text-white/90 mt-3">
+              SO YOU DON'T MISS OUT ON ANY UPDATES
+            </p>
+          </div>
+
+          <!-- 4 Pill-Shaped Handle Rows -->
+          <div class="max-w-sm mx-auto mt-7 space-y-3">
+            ${posterHandles.map(item => `
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                class="flex items-center gap-3.5 px-3 py-2 rounded-full border border-white/30 bg-[#040B33]/75 hover:bg-white/10 hover:border-[#F7F3B5] transition-all group">
+                <span class="w-8 h-8 rounded-full ${item.badgeBg} flex items-center justify-center shrink-0 shadow">
+                  ${item.iconSvg}
+                </span>
+                <span class="font-display italic font-extrabold text-sm sm:text-base text-white group-hover:text-[#F7F3B5] tracking-wide">
+                  ${item.label}
+                </span>
+              </a>
+            `).join('')}
+          </div>
+
+          <!-- Bottom Enquiry Footer -->
+          <div class="text-center mt-8 space-y-1 text-xs sm:text-sm">
+            <div class="font-extrabold tracking-wider text-[#F7F3B5]">
+              FOR MORE ENQUIRIES: <span class="text-white">07068599414</span>
+            </div>
+            <div class="italic font-semibold text-white/95">
+              Mail us at: <a href="mailto:insighttutorials360.ng@gmail.com" class="underline hover:text-[#F7F3B5]">insighttutorials360.ng@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- CONSTANTS & CATALOG DATA ---
+    const SOCIAL_LINKS = [
+      { name: 'YouTube', handle: '@INSIGHT_TUTORIALSNG', url: 'https://www.youtube.com/@INSIGHT_TUTORIALSNG', icon: 'youtube' },
+      { name: 'WhatsApp Channel', handle: 'Insight Tutorial Channel', url: 'https://whatsapp.com/channel/0029VbCTn6Z2v1IyA5jRKB1l', icon: 'radio' },
+      { name: 'Instagram', handle: '@insighttutorials.ng', url: 'https://www.instagram.com/insighttutorials.ng/', icon: 'instagram' },
+      { name: 'TikTok', handle: '@insighttutorials', url: 'https://www.tiktok.com/@insighttutorials', icon: 'music-2' },
+      { name: 'Facebook', handle: 'Insight Tutorials', url: 'https://www.facebook.com/profile.php?id=61571766383501', icon: 'facebook' },
+      { name: 'WhatsApp Direct', handle: '+234 706 859 9414', url: 'https://wa.me/2347068599414', icon: 'message-circle' }
+    ];
+
+    const DAILY_QUOTES = [
+      '“Consistent daily study beats last-minute cramming every single semester—clarity compounds into confidence.”',
+      '“Small daily wins in problem-solving build unshakable exam readiness.”',
+      '“Master the fundamentals early, and every complex exam question becomes a familiar pattern.”',
+      '“Discipline is choosing your semester goals over temporary distractions.”'
+    ];
+
+    const SCIENCE_FACULTIES = {
+      'Faculty of Physical Sciences': [
+        'Computer Science',
+        'Mathematics',
+        'Physics',
+        'Statistics',
+        'Geology'
+      ],
+      'Faculty of Biological Sciences': [
+        'Biochemistry',
+        'Microbiology',
+        'Plant & Ecological Studies',
+        'Zoology & Environmental Biology',
+        'Genetics & Biotechnology'
+      ],
+      'Faculty of Basic Medical Sciences': [
+        'Anatomy',
+        'Physiology',
+        'Medical Biochemistry'
+      ],
+      'Faculty of Allied Medical Sciences': [
+        'Medical Laboratory Science',
+        'Nursing Science',
+        'Radiography & Radiological Science',
+        'Public Health'
+      ],
+      'Faculty of Engineering & Technology': [
+        'Electrical / Electronic Engineering',
+        'Mechanical Engineering',
+        'Civil Engineering',
+        'Chemical Engineering'
+      ]
+    };
+
+    const LEVEL_BUNDLES = {
+      '100 Level': {
+        level: '100 Level',
+        bundleName: '100 Level Complete Tutorial Bundle',
+        onlineFee: 5000,
+        onsiteFee: 10000,
+        onsiteLabel: 'On-site',
+        courses: [
+          { code: 'BIO 101', title: 'General Biology I' },
+          { code: 'CHM 101', title: 'General Chemistry I' },
+          { code: 'PHY 101', title: 'General Physics I' },
+          { code: 'MTH 101', title: 'Elementary Mathematics I (Algebra and Trigonometry)' },
+          { code: 'COS 101', title: 'Introduction to Computing' },
+          { code: 'GST 111', title: 'Communication in English' }
+        ],
+        timetable: [
+          { day: 'Monday', time: '4:00 PM – 5:30 PM', course: 'MTH 101', focus: 'Algebra & Trigonometry Problem Drills' },
+          { day: 'Tuesday', time: '4:00 PM – 5:30 PM', course: 'PHY 101', focus: 'Mechanics, Vectors & Motion' },
+          { day: 'Wednesday', time: '4:00 PM – 5:30 PM', course: 'CHM 101', focus: 'Atomic Structure & Stoichiometry' },
+          { day: 'Thursday', time: '4:00 PM – 5:30 PM', course: 'BIO 101', focus: 'Cell Biology & Diversity' },
+          { day: 'Friday', time: '3:30 PM – 5:00 PM', course: 'COS 101 & GST 111', focus: 'Computing Basics & Use of English' }
+        ]
+      },
+      '200 Level': {
+        level: '200 Level',
+        bundleName: '200 Level Complete Tutorial Bundle',
+        onlineFee: 6000,
+        onsiteFee: 12000,
+        onsiteLabel: 'Physical',
+        courses: [
+          { code: 'ANA 201', title: 'Gross Anatomy of the Upper and Lower Limb' },
+          { code: 'PIO 201 / PHS 221', title: 'Blood Physiology' },
+          { code: 'BCH 201', title: 'General Biochemistry I' },
+          { code: 'PHS 231 / PIO 214', title: 'Cardiovascular Physiology' },
+          { code: 'ANA 203 / ANA 231', title: 'General and Systemic Embryology' },
+          { code: 'MCB 211 / MCB 201', title: 'General Microbiology I' },
+          { code: 'ANA 221 / ANA 202', title: 'General Histology' },
+          { code: 'PHS 211 / PIO 205', title: 'Physiology of Excitable Tissues' }
+        ],
+        timetable: [
+          { day: 'Monday', time: '5:00 PM – 6:30 PM', course: 'ANA 201', focus: 'Upper & Lower Limb Gross Anatomy' },
+          { day: 'Tuesday', time: '5:00 PM – 6:30 PM', course: 'PIO 201 / PHS 221', focus: 'Blood Physiology & Haemostasis' },
+          { day: 'Wednesday', time: '5:00 PM – 6:30 PM', course: 'BCH 201', focus: 'Biomolecules, Enzymes & Metabolism' },
+          { day: 'Thursday', time: '5:00 PM – 6:30 PM', course: 'PHS 231 / ANA 203', focus: 'Cardiovascular & Embryology Review' },
+          { day: 'Friday', time: '4:30 PM – 6:00 PM', course: 'MCB 211 / ANA 221 / PHS 211', focus: 'Microbiology, Histology & Excitable Tissues' }
+        ]
+      }
+    };
+
+    const COMPILATIONS = [
+      {
+        id: 'comp-100l',
+        levelTag: '100 LEVEL COMPILATION',
+        title: 'Insight CBT Master Compilation (100L)',
+        subtitle: 'Covers BIO 101, CHM 101, PHY 101, MTH 101, COS 101 & GST 111',
+        hardCopyPrice: 12000,
+        softCopyPrice: 6500,
+        samplePages: [
+          'Section A (MTH 101): Quadratic inequalities, binomial expansions, and trigonometric identities with worked solutions.',
+          'Section B (PHY 101 & CHM 101): Kinematics, projectile motion, mole concept, and CBT hotspot breakdowns.',
+          'Section C (BIO 101, COS 101 & GST 111): Core objective practice bank and exam trap highlights.'
+        ]
+      },
+      {
+        id: 'comp-200l',
+        levelTag: '200 LEVEL COMPILATION',
+        title: 'Insight College Master Compilation (200L)',
+        subtitle: 'Covers ANA 201, PIO 201/PHS 221, BCH 201, PHS 231/PIO 214, ANA 203/ANA 231, MCB 211/MCB 201, ANA 221/ANA 202 & PHS 211/PIO 205',
+        hardCopyPrice: 12700,
+        softCopyPrice: 7000,
+        samplePages: [
+          'Section A (Anatomy & Embryology): Upper/lower limb osteology, neurovascular relations, and developmental stages.',
+          'Section B (Physiology): Blood physiology, cardiovascular dynamics, and nerve/muscle excitable tissues.',
+          'Section C (Biochemistry & Microbiology): Metabolic pathways, histology identification cues, and past exam questions.'
+        ]
+      }
+    ];
+
+    // --- APPLICATION STATE ---
+    let currentRoute = 'home';
+    let quoteIndex = 0;
+    let isEmailOtpVerified = false;
+    let pendingAccount = null; // { firstName, lastName, email, status, password }
+    let currentUser = null; // Full signed-in user object
+    let activeBundlePaid = null; // { level, mode, amount }
+    let unlockedSoftCopies = new Set(); // 'comp-100l', 'comp-200l'
+    let pendingPayment = null; // { kind, id, label, amount }
+
+    // --- BACKEND INTEGRATION HOOKS (window.InsightAPI) ---
+    window.InsightAPI = {
+      async sendEmailOtp(email) {
+        return { ok: true, message: `OTP sent to ${email}` };
+      },
+      async verifyEmailOtp(email, code) {
+        return { ok: code === '123456', verified: code === '123456' };
+      },
+      async registerAccount(payload) {
+        return { ok: true, userId: 'usr_' + Date.now(), ...payload };
+      },
+      async completeProfile(profilePayload) {
+        const lvlCode = profilePayload.level.startsWith('200') ? '200' : '100';
+        const seq = Math.floor(1000 + Math.random() * 8999);
+        return { ok: true, regNo: `INS/26/${lvlCode}/${seq}`, ...profilePayload };
+      },
+      async initializePaystack(paymentPayload) {
+        return { ok: true, reference: 'PAY-INS-' + Date.now(), ...paymentPayload };
+      }
+    };
+
+    // --- INIT ---
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('watermark-crest').innerHTML = getCrestSvgHTML('w-full h-full');
+      document.getElementById('hero-logo-badge').innerHTML = getCrestSvgHTML('w-full h-full');
+      const homeSocialSlot = document.getElementById('home-social-poster-slot');
+      if (homeSocialSlot) homeSocialSlot.innerHTML = renderSocialPosterCardHTML();
+      const contactSocialSlot = document.getElementById('contact-social-poster-slot');
+      if (contactSocialSlot) contactSocialSlot.innerHTML = renderSocialPosterCardHTML();
+      populateFaculties();
+      handleUniversityChange();
+      renderCompilations();
+      renderContactSocials();
+      renderHeaderAndFooter();
+      lucide.createIcons();
+    });
+
+    // --- TOASTS ---
+    function showToast(title, message, variant = 'success') {
+      const container = document.getElementById('toast-container');
+      const card = document.createElement('div');
+      const styles = {
+        success: 'bg-brand-purple text-white border-brand-gold',
+        error: 'bg-rose-950 text-white border-rose-400',
+        info: 'bg-brand-purpleMid text-white border-purple-300'
+      };
+      card.className = `pointer-events-auto rounded-2xl border-l-4 ${styles[variant]} p-4 shadow-xl transition-all duration-200`;
+      card.innerHTML = `
+        <div class="font-display font-bold text-sm text-brand-gold">${title}</div>
+        <div class="text-xs text-purple-100 mt-0.5">${message}</div>
+      `;
+      container.appendChild(card);
+
+      setTimeout(() => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(-6px)';
+        setTimeout(() => card.remove(), 220);
+      }, 3800);
+    }
+
+    // --- NAVIGATION & HEADER / FOOTER RENDERING ---
+    function navigateTo(route) {
+      currentRoute = route;
+document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${route}`);
+      if (target) target.classList.remove('hidden');
+
+      if (route === 'dashboard') {
+        renderDashboard();
+      } else if (route === 'courses') {
+        renderCoursesPage();
+      } else if (route === 'compilations') {
+        renderCompilations();
+      }
+
+      renderHeaderAndFooter();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    
+
+    function renderHeaderAndFooter() {
+      const header = document.getElementById('app-header');
+      const footer = document.getElementById('app-footer');
+
+      // Logo-only header for "Create an Account"
+      if (currentRoute === 'signup') {
+        header.innerHTML = `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none">
+              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-purple-900/15 p-1 shadow-sm">
+                ${getCrestSvgHTML('w-full h-full')}
+              </div>
+              <div>
+                <span class="font-display font-extrabold text-lg sm:text-xl text-brand-purple tracking-tight">Insight Tutorial</span>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-brand-purpleMid">Where Insight Meets Excellence</span>
+              </div>
+            </button>
+          </div>
+        `;
+      } else if (currentUser) {
+        // Logged-in Header
+        const navItems = [
+          { id: 'dashboard', label: 'Dashboard' },
+          { id: 'courses', label: 'Courses Available' },
+          { id: 'mission', label: 'Our Mission' },
+          { id: 'compilations', label: 'Insight Compilation' },
+          { id: 'quiz', label: 'Take a Quiz' },
+          { id: 'contact', label: 'Contact Us' }
+        ];
+
+        header.innerHTML = `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-16 sm:h-20 flex items-center justify-between gap-4">
+              <button onclick="navigateTo('dashboard')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-white border border-purple-900/15 p-1 shadow-sm">
+                  ${getCrestSvgHTML('w-full h-full')}
+                </div>
+                <span class="font-display font-extrabold text-base sm:text-lg text-brand-purple">Insight Tutorial</span>
+              </button>
+
+              <nav class="hidden lg:flex items-center gap-1">
+                ${navItems.map(item => {
+                  const isActive = currentRoute === item.id || (item.id === 'mission' && currentRoute === 'home');
+                  return `
+                    <button onclick="navigateTo('${item.id === 'mission' ? 'home' : item.id}')"
+                      class="px-3 py-2 rounded-xl text-xs font-bold transition-colors ${isActive ? 'bg-brand-purple text-brand-gold' : 'text-brand-purple hover:bg-brand-purpleSoft'}">
+                      ${item.label}
+                    </button>
+                  `;
+                }).join('')}
+              </nav>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-brand-purpleSoft text-brand-purple text-xs font-bold">
+                  ${currentUser.level}
+                </span>
+                <button onclick="logoutSession()" class="px-3 py-2 rounded-xl border border-brand-purple/25 text-brand-purple hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 text-xs font-bold transition-colors">
+                  Sign Out
+                </button>
+                <button onclick="toggleAuthMobileNav()" class="lg:hidden p-2 rounded-xl bg-brand-purple text-white">
+                  <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="auth-mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-purple-900/10 flex flex-wrap gap-1.5">
+              ${navItems.map(item => `
+                <button onclick="navigateTo('${item.id === 'mission' ? 'home' : item.id}'); toggleAuthMobileNav();"
+                  class="px-3 py-2 rounded-xl bg-brand-purpleSoft text-brand-purple text-xs font-bold">
+                  ${item.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // Logged-out Header (Logo on top left, Sign In & Sign Up on top right)
+        header.innerHTML = `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <button onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none">
+              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-purple-900/15 p-1 shadow-sm">
+                ${getCrestSvgHTML('w-full h-full')}
+              </div>
+              <div>
+                <span class="font-display font-extrabold text-base sm:text-xl text-brand-purple tracking-tight">Insight Tutorial</span>
+              </div>
+            </button>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+              <button onclick="navigateTo('signin')" class="px-3.5 sm:px-4 py-2 rounded-xl border border-brand-purple/25 text-brand-purple hover:bg-brand-purpleSoft font-bold text-xs sm:text-sm transition-colors">
+                Sign In
+              </button>
+              <button onclick="navigateTo('signup')" class="px-3.5 sm:px-5 py-2 rounded-xl bg-brand-purple hover:bg-brand-purpleMid text-brand-gold font-display font-extrabold text-xs sm:text-sm shadow-sm transition-colors">
+                Sign Up
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Render Footer
+      if (currentUser) {
+        // 4-Column Sassland-style Footer (No column headings, exact link arrangement)
+        footer.innerHTML = `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+              <!-- Left Column: Logo & Name + Social Media Links below -->
+              <div class="space-y-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-white border border-purple-900/15 p-1">
+                    ${getCrestSvgHTML('w-full h-full')}
+                  </div>
+                  <div>
+                    <div class="font-display font-extrabold text-base text-brand-purple">Insight Tutorial</div>
+                    <div class="text-[11px] text-slate-600">...where insight meets excellence!</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${SOCIAL_LINKS.map(s => `
+                    <a href="${s.url}" target="_blank" rel="noopener noreferrer" title="${s.name}"
+                      class="w-9 h-9 rounded-xl bg-white border border-purple-900/15 hover:bg-brand-purple hover:text-brand-gold text-brand-purple flex items-center justify-center transition-colors">
+                      <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Column 1 (No Heading): Dashboard, Courses available, Past Questions -->
+              <div class="space-y-2.5 text-sm font-medium text-slate-700">
+                <button onclick="navigateTo('dashboard')" class="block hover:text-brand-purple hover:font-bold text-left">Dashboard</button>
+                <button onclick="navigateTo('courses')" class="block hover:text-brand-purple hover:font-bold text-left">Courses available</button>
+                <button onclick="navigateTo('compilations')" class="block hover:text-brand-purple hover:font-bold text-left">Past Questions</button>
+              </div>
+
+              <!-- Column 2 (No Heading): Our mission, Follow us, Contact us -->
+              <div class="space-y-2.5 text-sm font-medium text-slate-700">
+                <button onclick="navigateTo('home')" class="block hover:text-brand-purple hover:font-bold text-left">Our mission</button>
+                <a href="#footer-social-anchor" onclick="navigateTo('contact')" class="block hover:text-brand-purple hover:font-bold text-left">Follow us</a>
+                <button onclick="navigateTo('contact')" class="block hover:text-brand-purple hover:font-bold text-left">Contact us</button>
+              </div>
+
+              <!-- Column 3 (No Heading): Privacy policy, Terms and conditions, Cookie policy -->
+              <div class="space-y-2.5 text-sm font-medium text-slate-700">
+                <button onclick="navigateTo('privacy')" class="block hover:text-brand-purple hover:font-bold text-left">Privacy policy</button>
+                <button onclick="navigateTo('terms')" class="block hover:text-brand-purple hover:font-bold text-left">Terms and conditions</button>
+                <button onclick="navigateTo('cookies')" class="block hover:text-brand-purple hover:font-bold text-left">Cookie policy</button>
+              </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-purple-900/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+              <span>© 2026 Insight Tutorial. All rights reserved.</span>
+              <span>Enquiries: insighttutorials360.ng@gmail.com • +234 706 859 9414</span>
+            </div>
+          </div>
+        `;
+      } else {
+        // Logged-Out / Signup / Complete Profile Footer: Follow us on social media handles + Terms, Privacy, Cookie
+        footer.innerHTML = `
+          <div id="footer-social-anchor" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="space-y-2.5">
+                <div class="font-display font-bold text-sm text-brand-purple">
+                  Follow us on our social media platforms
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  ${SOCIAL_LINKS.map(s => `
+                    <a href="${s.url}" target="_blank" rel="noopener noreferrer" title="${s.name} (${s.handle})"
+                      class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-purple-900/15 hover:bg-brand-purple hover:text-brand-gold text-brand-purple text-xs font-bold shadow-2xs transition-all">
+                      <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+                      <span>${s.name}</span>
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm font-semibold text-brand-purple">
+                <button onclick="navigateTo('terms')" class="hover:underline">Terms and Conditions</button>
+                <button onclick="navigateTo('privacy')" class="hover:underline">Privacy Policy</button>
+                <button onclick="navigateTo('cookies')" class="hover:underline">Cookie Policy</button>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-purple-900/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+              <span>© 2026 Insight Tutorial. ...where insight meets excellence!</span>
+              <span>insighttutorials360.ng@gmail.com • 0706 859 9414</span>
+            </div>
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleAuthMobileNav() {
+      const el = document.getElementById('auth-mobile-nav');
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // --- DAILY QUOTE ---
+    function cycleDailyQuote() {
+      quoteIndex = (quoteIndex + 1) % DAILY_QUOTES.length;
+      const q = DAILY_QUOTES[quoteIndex];
+      const pubEl = document.getElementById('public-daily-quote');
+      const dashEl = document.getElementById('dash-quote-text');
+      if (pubEl) pubEl.textContent = q;
+      if (dashEl) dashEl.textContent = q;
+    }
+
+    // --- STEP 1: CREATE ACCOUNT & OTP ---
+    function sendEmailOtp() {
+      const email = document.getElementById('su-email').value.trim();
+      if (!email || !email.includes('@')) {
+        showToast('Valid Email Required', 'Enter a valid email address before requesting OTP.', 'error');
+        return;
+      }
+      isEmailOtpVerified = false;
+      document.getElementById('su-otp-verified').classList.add('hidden');
+      document.getElementById('su-otp-verified').classList.remove('flex');
+      document.getElementById('su-otp-box').classList.remove('hidden');
+      window.InsightAPI.sendEmailOtp(email);
+      showToast('OTP Sent', `Verification code sent to ${email} (Demo OTP: 123456).`, 'info');
+    }
+
+    function verifyEmailOtp() {
+      const code = document.getElementById('su-otp-input').value.trim();
+      if (code === '123456') {
+        isEmailOtpVerified = true;
+        document.getElementById('su-otp-box').classList.add('hidden');
+        const badge = document.getElementById('su-otp-verified');
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        lucide.createIcons();
+        showToast('Email Verified', 'Your email OTP has been verified.', 'success');
+      } else {
+        showToast('Invalid OTP', 'Enter 123456 to verify in this prototype.', 'error');
+      }
+    }
+
+    function resetEmailOtp() {
+      isEmailOtpVerified = false;
+      document.getElementById('su-otp-verified').classList.add('hidden');
+      document.getElementById('su-otp-verified').classList.remove('flex');
+    }
+
+    function validateSignupPassword() {
+      const pw = document.getElementById('su-password').value;
+      const okLen = pw.length >= 6;
+      const okLet = /[A-Za-z]/.test(pw);
+      const okNum = /[0-9!@#$%^&*(),.?":{}|<>_\-\\[\]/~`+=;]/.test(pw);
+
+      setRuleStyle('pw-rule-len', okLen, 'Min 6 characters');
+      setRuleStyle('pw-rule-let', okLet, 'Includes letters');
+      setRuleStyle('pw-rule-num', okNum, 'Includes number or special char');
+      return okLen && okLet && okNum;
+    }
+
+    function setRuleStyle(id, ok, text) {
+      const el = document.getElementById(id);
+      el.className = ok ? 'text-emerald-700 font-bold' : 'text-slate-500';
+      el.textContent = `${ok ? '✓' : '•'} ${text}`;
+    }
+
+    function toggleInputType(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    async function handleCreateAccount(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('su-error');
+      errBox.classList.add('hidden');
+
+      const firstName = document.getElementById('su-first-name').value.trim();
+      const lastName = document.getElementById('su-last-name').value.trim();
+      const email = document.getElementById('su-email').value.trim();
+      const password = document.getElementById('su-password').value;
+      const status = document.querySelector('input[name="suStatus"]:checked').value;
+      const agreed = document.getElementById('su-terms').checked;
+
+      if (!firstName || !lastName || !email || !password) {
+        errBox.textContent = 'Please fill in First Name, Last Name, Email, and Password.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!isEmailOtpVerified) {
+        errBox.textContent = 'Please verify your email OTP before creating your account.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!validateSignupPassword()) {
+        errBox.textContent = 'Password must be at least 6 characters and include letters plus a number or special character.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!agreed) {
+        errBox.textContent = 'You must agree to the Terms and Conditions and Privacy Policy.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      pendingAccount = { firstName, lastName, email, status, password };
+      await window.InsightAPI.registerAccount(pendingAccount);
+      showToast('Account Created', 'Now complete your academic profile details.', 'success');
+      navigateTo('complete-profile');
+    }
+
+    // --- STEP 2: COMPLETE YOUR SIGN-IN ---
+    function populateFaculties() {
+      const facSelect = document.getElementById('cp-faculty');
+      Object.keys(SCIENCE_FACULTIES).forEach(fac => {
+        const opt = document.createElement('option');
+        opt.value = fac;
+        opt.textContent = fac;
+        facSelect.appendChild(opt);
+      });
+    }
+
+    function populateDepartments() {
+      const fac = document.getElementById('cp-faculty').value;
+      const deptSelect = document.getElementById('cp-department');
+      deptSelect.innerHTML = '<option value="">-- Select Department --</option>';
+      if (!fac || !SCIENCE_FACULTIES[fac]) return;
+      SCIENCE_FACULTIES[fac].forEach(dept => {
+        const opt = document.createElement('option');
+        opt.value = dept;
+        opt.textContent = dept;
+        deptSelect.appendChild(opt);
+      });
+    }
+
+    function handleUniversityChange() {
+      const uniChoice = document.getElementById('cp-university').value;
+      const otherWrapper = document.getElementById('cp-other-uni-wrapper');
+      const onsiteOpt = document.getElementById('cp-onsite-option');
+      const attendanceSelect = document.getElementById('cp-attendance');
+      const note = document.getElementById('cp-attendance-note');
+
+      if (uniChoice === 'Others') {
+        otherWrapper.classList.remove('hidden');
+        onsiteOpt.disabled = true;
+        onsiteOpt.hidden = true;
+        attendanceSelect.value = 'Online';
+        note.textContent = 'Since your university is outside University of Calabar, attendance mode is set to Online.';
+      } else {
+        otherWrapper.classList.add('hidden');
+        onsiteOpt.disabled = false;
+        onsiteOpt.hidden = false;
+        note.textContent = 'University of Calabar students can select either Online or On-site attendance.';
+      }
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('cp-avatar-preview').innerHTML = `<img src="${reader.result}" alt="Profile" class="w-full h-full object-cover" />`;
+        if (pendingAccount) pendingAccount.avatarUrl = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleCompleteProfile(e) {
+      e.preventDefault();
+      const uniChoice = document.getElementById('cp-university').value;
+      const customUni = document.getElementById('cp-other-uni-input').value.trim();
+      const university = uniChoice === 'Others' ? customUni : 'University of Calabar';
+      const level = document.getElementById('cp-level').value;
+      const gender = document.getElementById('cp-gender').value;
+      const dob = document.getElementById('cp-dob').value;
+      const phoneRaw = document.getElementById('cp-phone').value.trim();
+      const faculty = document.getElementById('cp-faculty').value;
+      const department = document.getElementById('cp-department').value;
+      const attendanceMode = uniChoice === 'Others' ? 'Online' : document.getElementById('cp-attendance').value;
+
+      if (!university || !gender || !dob || !phoneRaw || !faculty || !department) {
+        showToast('Incomplete Details', 'Please complete all required profile fields.', 'error');
+        return;
+      }
+
+      const base = pendingAccount || {
+        firstName: 'Insight',
+        lastName: 'Student',
+        email: 'student@insighttutorial.ng',
+        status: 'Student',
+        avatarUrl: null
+      };
+
+      const profileRes = await window.InsightAPI.completeProfile({
+        ...base,
+        university,
+        level,
+        gender,
+        dob,
+        phone: `+234 ${phoneRaw}`,
+        faculty,
+        department,
+        attendanceMode
+      });
+
+      currentUser = profileRes;
+      showToast('Profile Completed', `Welcome! Assigned Reg No: ${currentUser.regNo}`, 'success');
+      navigateTo('dashboard');
+    }
+
+    // --- SIGN IN & SIGN OUT ---
+    function handleSignIn(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('si-identifier').value.trim();
+      const isEmail = identifier.includes('@');
+      currentUser = {
+        firstName: isEmail ? identifier.split('@')[0] : 'Student',
+        lastName: '',
+        email: isEmail ? identifier : 'student@insighttutorial.ng',
+        phone: isEmail ? '+234 706 859 9414' : identifier,
+        status: 'Student',
+        university: 'University of Calabar',
+        level: '100 Level',
+        faculty: 'Faculty of Physical Sciences',
+        department: 'Computer Science',
+        attendanceMode: 'Online',
+        regNo: 'INS/26/100/4821',
+        avatarUrl: null
+      };
+      showToast('Signed In', 'Welcome back to Insight Tutorial.', 'success');
+      navigateTo('dashboard');
+    }
+
+    function logoutSession() {
+      currentUser = null;
+      activeBundlePaid = null;
+      showToast('Signed Out', 'You have signed out of your session.', 'info');
+      navigateTo('home');
+    }
+
+    // --- DASHBOARD RENDERING ---
+    function getTimeGreeting() {
+      const hour = new Date().getHours();
+      if (hour < 12) return 'Good morning! Here is your academic overview for today.';
+      if (hour < 17) return 'Good afternoon! Stay consistent with your study targets.';
+      return 'Good evening! Great time to review notes and practice questions.';
+    }
+
+    function renderDashboard() {
+      if (!currentUser) return;
+      const bundle = LEVEL_BUNDLES[currentUser.level] || LEVEL_BUNDLES['100 Level'];
+
+      document.getElementById('dash-hello-user').textContent = `Hello ${currentUser.firstName}`;
+      document.getElementById('dash-time-greeting').textContent = getTimeGreeting();
+      document.getElementById('dash-user-uni').textContent = currentUser.university;
+      document.getElementById('dash-user-dept').textContent = currentUser.department;
+
+      const avatarBox = document.getElementById('dash-user-avatar');
+      if (currentUser.avatarUrl) {
+        avatarBox.innerHTML = `<img src="${currentUser.avatarUrl}" alt="Avatar" class="w-full h-full object-cover" />`;
+      } else {
+        avatarBox.textContent = (currentUser.firstName[0] || 'I').toUpperCase();
+      }
+
+      document.getElementById('dash-box-level').textContent = currentUser.level;
+      document.getElementById('dash-box-semester').textContent = 'First Semester';
+      document.getElementById('dash-box-regno').textContent = currentUser.regNo;
+
+      const statusEl = document.getElementById('dash-box-status');
+      if (activeBundlePaid && activeBundlePaid.level === currentUser.level) {
+        statusEl.textContent = `Active (${activeBundlePaid.mode})`;
+        statusEl.className = 'font-display font-extrabold text-sm sm:text-base text-emerald-300 mt-0.5';
+      } else {
+        statusEl.textContent = 'Bundle Unpaid';
+        statusEl.className = 'font-display font-bold text-sm sm:text-base text-amber-200 mt-0.5';
+      }
+
+      document.getElementById('dash-available-courses-grid').innerHTML = bundle.courses.map(c => `
+        <div class="rounded-2xl bg-white border border-purple-900/15 p-4 shadow-sm">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-purpleSoft text-brand-purple font-mono text-xs font-bold">${c.code}</span>
+          <h3 class="font-display font-bold text-sm text-brand-purple mt-2">${c.title}</h3>
+        </div>
+      `).join('');
+
+      document.getElementById('dash-timetable-title').textContent = `${currentUser.level} Weekly Timetable`;
+      document.getElementById('dash-mode-badge').textContent = `Mode: ${currentUser.attendanceMode}`;
+
+      document.getElementById('dash-timetable-body').innerHTML = bundle.timetable.map(row => `
+        <tr class="hover:bg-brand-surface/70">
+          <td class="py-3 px-4 font-bold text-brand-purple">${row.day}</td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-600">${row.time}</td>
+          <td class="py-3 px-4 font-mono font-bold text-brand-purpleMid">${row.course}</td>
+          <td class="py-3 px-4 text-slate-700">${row.focus}</td>
+        </tr>
+      `).join('');
+    }
+
+    // --- COURSES AVAILABLE (LEVEL-LOCKED BUNDLES) ---
+    function renderCoursesPage() {
+      const level = currentUser ? currentUser.level : '100 Level';
+      const bundle = LEVEL_BUNDLES[level] || LEVEL_BUNDLES['100 Level'];
+      const isPaidForLevel = activeBundlePaid && activeBundlePaid.level === level;
+
+      document.getElementById('courses-bundle-container').innerHTML = `
+        <div class="rounded-3xl bg-white border border-purple-900/15 p-6 sm:p-9 shadow-md space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-brand-purple text-brand-gold text-xs font-extrabold uppercase">${level} Only</span>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl text-brand-purple mt-2">${bundle.bundleName}</h2>
+              <p class="text-xs sm:text-sm text-slate-600">
+                ${isPaidForLevel ? `Active enrollment confirmed (${activeBundlePaid.mode}).` : 'Select your preferred attendance option below to pay via Paystack.'}
+              </p>
+            </div>
+            ${isPaidForLevel ? `
+              <span class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs">
+                ✓ Bundle Paid (${activeBundlePaid.mode})
+              </span>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${bundle.courses.map(c => `
+              <div class="p-4 rounded-2xl bg-brand-surface border border-purple-900/10">
+                <div class="font-mono text-xs font-bold text-brand-purpleMid">${c.code}</div>
+                <div class="font-display font-bold text-sm text-brand-purple mt-1">${c.title}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-5 rounded-2xl bg-brand-surface border border-purple-900/15 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Online Option</div>
+                <div class="font-display font-extrabold text-2xl text-brand-purple mt-0.5">₦${bundle.onlineFee.toLocaleString()}</div>
+              </div>
+              <button onclick="startPayment('bundle', '${level}-online', '${bundle.bundleName} (Online)', ${bundle.onlineFee})"
+                class="px-5 py-3 rounded-xl bg-brand-purple hover:bg-brand-purpleMid text-brand-gold font-display font-bold text-xs sm:text-sm transition-colors">
+                Pay with Paystack
+              </button>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-brand-purple text-white flex items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-gold">${bundle.onsiteLabel} Option</div>
+                <div class="font-display font-extrabold text-2xl text-white mt-0.5">₦${bundle.onsiteFee.toLocaleString()}</div>
+              </div>
+              <button onclick="startPayment('bundle', '${level}-onsite', '${bundle.bundleName} (${bundle.onsiteLabel})', ${bundle.onsiteFee})"
+                class="px-5 py-3 rounded-xl bg-brand-gold hover:bg-amber-400 text-brand-purple font-display font-extrabold text-xs sm:text-sm transition-colors">
+                Pay with Paystack
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- INSIGHT COMPILATION STORE (Book Poster on Left, Pricing on Right) ---
+    function renderCompilations() {
+      const grid = document.getElementById('compilations-cards-grid');
+      grid.innerHTML = COMPILATIONS.map((comp, idx) => {
+        const hasSoft = unlockedSoftCopies.has(comp.id);
+        const posterType = idx === 0 ? '100l' : '200l';
+        return `
+          <div class="rounded-3xl bg-white border border-purple-900/15 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Side: Exact Compilation Book Cover Poster -->
+            <div class="lg:col-span-5">
+              ${renderCompilationPosterHTML(posterType)}
+            </div>
+
+            <!-- Right Side: Description & Hard Copy / Soft Copy Pricing -->
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-purple text-brand-gold text-xs font-extrabold uppercase tracking-wider">
+                  ${comp.levelTag}
+                </span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-brand-purple mt-3">${comp.title}</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${comp.subtitle}</p>
+              </div>
+
+              <div class="space-y-3.5">
+                <!-- Hard Copy -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-brand-surface border border-purple-900/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-brand-purpleMid">Hard Copy (Physical Booklet)</div>
+                    <div class="font-display font-extrabold text-2xl text-brand-purple mt-0.5">₦${comp.hardCopyPrice.toLocaleString()}</div>
+                  </div>
+                  <button onclick="startPayment('hardcopy', '${comp.id}-hard', '${comp.title} — Hard Copy', ${comp.hardCopyPrice})"
+                    class="px-5 py-3 rounded-xl bg-brand-purple hover:bg-brand-purpleMid text-brand-gold font-display font-bold text-xs sm:text-sm transition-colors shrink-0">
+                    Buy Hard Copy
+                  </button>
+                </div>
+
+                <!-- Soft Copy (Only accessible online) -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-brand-purpleSoft border border-brand-purple/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-brand-purple">
+                      Soft Copy <span class="font-normal normal-case text-slate-600">(Only accessible online)</span>
+                    </div>
+                    <div class="font-display font-extrabold text-2xl text-brand-purple mt-0.5">₦${comp.softCopyPrice.toLocaleString()}</div>
+                  </div>
+                  ${hasSoft ? `
+                    <button onclick="openSoftCopyReader('${comp.id}')"
+                      class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm transition-colors shrink-0">
+                      Read Online
+                    </button>
+                  ` : `
+                    <button onclick="startPayment('softcopy', '${comp.id}', '${comp.title} — Soft Copy (Online Only)', ${comp.softCopyPrice})"
+                      class="px-5 py-3 rounded-xl bg-brand-gold hover:bg-amber-400 text-brand-purple font-display font-extrabold text-xs sm:text-sm transition-colors shrink-0">
+                      Buy Soft Copy
+                    </button>
+                  `}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSoftCopyReader(compId) {
+      const comp = COMPILATIONS.find(c => c.id === compId);
+      if (!comp) return;
+      const regNo = currentUser ? currentUser.regNo : 'GUEST-PREVIEW';
+      document.getElementById('reader-title').textContent = `${comp.title} (Online Edition)`;
+      document.getElementById('reader-watermark-stamp').textContent = `ONLINE-ONLY LICENSE • ${regNo} • DO NOT DISTRIBUTE`;
+      document.getElementById('reader-content-pages').innerHTML = comp.samplePages.map((p, i) => `
+        <div class="p-4 rounded-xl bg-white/85 border border-purple-900/10">
+          <div class="text-xs font-bold uppercase text-brand-purpleMid mb-1">Page ${i + 1}</div>
+          <p class="text-sm text-slate-800">${p}</p>
+        </div>
+      `).join('');
+      document.getElementById('reader-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeReaderModal() {
+      document.getElementById('reader-modal').classList.add('hidden');
+    }
+
+    // --- PAYSTACK CHECKOUT MODAL ---
+    function startPayment(kind, id, label, amount) {
+      pendingPayment = { kind, id, label, amount };
+      const email = currentUser ? currentUser.email : 'student@insighttutorial.ng';
+      const formatted = `NGN ${amount.toLocaleString()}.00`;
+
+      document.getElementById('ps-email').textContent = email;
+      document.getElementById('ps-amount-top').textContent = formatted;
+      document.getElementById('ps-item-desc').textContent = label;
+      document.getElementById('ps-pay-btn').textContent = `Pay ${formatted}`;
+
+      switchPaystackMethod('card');
+      document.getElementById('paystack-modal').classList.remove('hidden');
+    }
+
+    function closePaystackModal() {
+      document.getElementById('paystack-modal').classList.add('hidden');
+      pendingPayment = null;
+    }
+
+    function switchPaystackMethod(method) {
+      document.querySelectorAll('.ps-method-btn').forEach(btn => {
+        if (btn.dataset.psBtn === method) {
+          btn.className = 'ps-method-btn py-3 text-paystack-blue border-b-2 border-paystack-blue bg-white';
+        } else {
+          btn.className = 'ps-method-btn py-3 text-slate-500 hover:text-slate-800';
+        }
+      });
+
+      ['card', 'transfer', 'ussd'].forEach(m => {
+        const panel = document.getElementById(`ps-panel-${m}`);
+        if (m === method) panel.classList.remove('hidden');
+        else panel.classList.add('hidden');
+      });
+    }
+
+    async function confirmPaystackTransaction() {
+      if (!pendingPayment) return;
+      const res = await window.InsightAPI.initializePaystack(pendingPayment);
+
+      if (pendingPayment.kind === 'bundle') {
+        const isOnline = pendingPayment.id.endsWith('online');
+        const lvl = pendingPayment.id.startsWith('200') ? '200 Level' : '100 Level';
+        activeBundlePaid = {
+          level: lvl,
+          mode: isOnline ? 'Online' : 'On-site / Physical',
+          amount: pendingPayment.amount
+        };
+        if (currentRoute === 'courses') renderCoursesPage();
+        if (currentRoute === 'dashboard') renderDashboard();
+        showToast('Paystack Payment Successful', `Ref: ${res.reference} • ${lvl} bundle activated.`, 'success');
+      } else if (pendingPayment.kind === 'softcopy') {
+        unlockedSoftCopies.add(pendingPayment.id);
+        renderCompilations();
+        showToast('Soft Copy Unlocked', `Ref: ${res.reference} • Click "Read Online" to open.`, 'success');
+      } else {
+        showToast('Hard Copy Order Confirmed', `Ref: ${res.reference} • Contact 0706 859 9414 for pickup/delivery.`, 'success');
+      }
+
+      closePaystackModal();
+    }
+
+    // --- CONTACT & FORGOT PASSWORD ---
+    function renderContactSocials() {
+      document.getElementById('contact-social-list').innerHTML = SOCIAL_LINKS.map(s => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between p-3 rounded-xl bg-white border border-purple-900/10 hover:border-brand-purple transition-colors">
+          <span class="flex items-center gap-2.5 font-bold text-brand-purple">
+            <i data-lucide="${s.icon}" class="w-4 h-4 text-brand-purpleMid"></i>
+            <span>${s.name}</span>
+          </span>
+          <span class="text-slate-600 font-medium">${s.handle}</span>
+        </a>
+      `).join('');
+    }
+
+    function openForgotModal() {
+      document.getElementById('forgot-modal').classList.remove('hidden');
+    }
+    function closeForgotModal() {
+      document.getElementById('forgot-modal').classList.add('hidden');
+    }
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      closeForgotModal();
+      showToast('Recovery OTP Sent', 'Check your email or phone for password reset instructions.', 'info');
+    }
+  </script>
+</body>
+</html>
